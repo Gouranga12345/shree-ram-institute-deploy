@@ -1,16 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shree Ram Institute of Computer Science, Singla, Balasore, Odisha. Learn computer skills, programming and digital technology.">
+  <meta name="description"
+    content="Shree Ram Institute of Computer Science, Singla, Balasore, Odisha. Learn computer skills, programming and digital technology.">
   <meta name="theme-color" content="#101f35">
   <title>Shree Ram Institute of Computer Science | Singla, Balasore</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -86,10 +89,8 @@
 
         <div class="hero-image-area">
           <div class="hero-image-frame">
-            <img
-              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
-              alt="Students learning computer technology"
-            >
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+              alt="Students learning computer technology">
           </div>
 
           <div class="hero-floating-card">
@@ -141,11 +142,9 @@
       <div class="container about-grid">
 
         <div class="founder-image-wrapper">
-          <img
-            src="static/images/WhatsApp Image 2026-11-19 at 23.29.19.jpeg"
-            alt="Founder placeholder photograph"
-            class="founder-image"
-          >
+
+          <img src="{{ url_for('static', filename='images/WhatsApp Image 2026-11-19 at 23.29.19.jpeg') }}"
+            alt="Founder of Shree Ram Institute" class="founder-image">
           <div class="founder-image-caption">
             <span>OUR VISION</span>
             <strong>Education creates opportunities.</strong>
@@ -387,25 +386,25 @@
           </div>
 
           {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-              {% for category, message in messages %}
-                <div class="alert {{ category }}">{{ message }}</div>
-              {% endfor %}
-            {% endif %}
+          {% if messages %}
+          {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+          {% endif %}
           {% endwith %}
 
           <form action="{{ url_for('apply') }}" method="POST" id="admissionForm">
 
             <div class="field">
               <label for="full_name">Full Name *</label>
-              <input id="full_name" name="full_name" type="text"
-                     placeholder="Enter your full name" required maxlength="120">
+              <input id="full_name" name="full_name" type="text" placeholder="Enter your full name" required
+                maxlength="120">
             </div>
 
             <div class="field">
               <label for="address">Full Address / Village *</label>
-              <textarea id="address" name="address" rows="2"
-                        placeholder="Village, post office, block and district" required></textarea>
+              <textarea id="address" name="address" rows="2" placeholder="Village, post office, block and district"
+                required></textarea>
             </div>
 
             <div class="field-row">
@@ -431,7 +430,7 @@
                 <select id="course_interest" name="course_interest" required>
                   <option value="">Choose a course</option>
                   {% for course in courses %}
-                    <option>{{ course.name }}</option>
+                  <option>{{ course.name }}</option>
                   {% endfor %}
                   <option>Need counselling</option>
                 </select>
@@ -443,23 +442,20 @@
 
               <div class="field">
                 <label for="email">Email Address *</label>
-                <input id="email" name="email" type="email"
-                       placeholder="you@example.com" required maxlength="160">
+                <input id="email" name="email" type="email" placeholder="you@example.com" required maxlength="160">
               </div>
 
               <div class="field">
                 <label for="mobile">Mobile Number *</label>
-                <input id="mobile" name="mobile" type="tel"
-                       inputmode="tel" placeholder="10-digit mobile number"
-                       required minlength="10" maxlength="15">
+                <input id="mobile" name="mobile" type="tel" inputmode="tel" placeholder="10-digit mobile number"
+                  required minlength="10" maxlength="15">
               </div>
 
             </div>
 
             <div class="field">
               <label for="message">Your Message <span>(Optional)</span></label>
-              <textarea id="message" name="message" rows="3"
-                        placeholder="Your questions or learning goals"></textarea>
+              <textarea id="message" name="message" rows="3" placeholder="Your questions or learning goals"></textarea>
             </div>
 
             <button class="btn btn-submit" type="submit">
@@ -534,4 +530,5 @@
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
+
 </html>
